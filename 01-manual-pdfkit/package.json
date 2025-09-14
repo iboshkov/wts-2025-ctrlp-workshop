@@ -1,0 +1,20 @@
+{
+  "name": "manual-pdfkit",
+  "version": "1.0.0",
+  "description": "Manual PDF generation using PDFKit",
+  "main": "dist/manual.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && node dist/manual.js",
+    "dev": "ts-node src/manual.ts"
+  },
+  "dependencies": {
+    "pdfkit": "^0.15.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/pdfkit": "^0.13.0",
+    "typescript": "^5.0.0",
+    "ts-node": "^10.0.0"
+  }
+}

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatTheStack? Speaker Card</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@300;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- Base Styles --- */
+        :root {
+            /* A6 paper size aspect ratio for scaling */
+            --a6-width: 105mm;
+            --a6-height: 148mm;
+
+            /* Color Palette from the design */
+            --background-color: #1a1a1d;
+            --logo-yellow: #ffc93c;
+            --text-blue: #54c6eb;
+            --stripe-blue: #54c6eb;
+            --stripe-orange: #ffb38a;
+            --stripe-pink: #ff8aa7;
+            --stripe-purple: #a968a3;
+            --logo-top: #89dfff;
+            --logo-mid: #ffb38a;
+            --logo-bot: #ff8aa7;
+        }
+
+        body {
+
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            background-color: #ff00bb;
+            font-family: 'Tektur', sans-serif;
+            overflow: hidden;
+        }
+
+        /* --- A6 Paper Container --- */
+        .a6-paper {
+            width: var(--a6-width);
+            height: var(--a6-height);
+            background-color: var(--background-color);
+            background-image: linear-gradient(45deg,
+                    hsl(281deg 37% 13%) 0%,
+                    hsl(274deg 32% 13%) 8%,
+                    hsl(268deg 27% 12%) 17%,
+                    hsl(258deg 21% 12%) 25%,
+                    hsl(253deg 15% 12%) 33%,
+                    hsl(249deg 12% 11%) 42%,
+                    hsl(240deg 5% 11%) 50%,
+                    hsl(250deg 10% 11%) 58%,
+                    hsl(263deg 13% 12%) 67%,
+                    hsl(276deg 16% 13%) 75%,
+                    hsl(283deg 21% 13%) 83%,
+                    hsl(293deg 24% 14%) 92%,
+                    hsl(306deg 27% 15%) 100%);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        /* --- Header Section --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            width: 100%;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            position: relative;
+        }
+
+        .logo img {
+            width: 100%;
+            height: auto;
+        }
+
+        .title-block h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 0;
+            color: var(--logo-yellow);
+            text-shadow:
+                1px 1px 0px var(--stripe-pink),
+                2px 2px 0px var(--stripe-pink),
+                3px 3px 0px var(--stripe-purple),
+                4px 4px 0px var(--stripe-purple);
+        }
+
+        .title-block .date {
+            font-size: 0.9rem;
+            font-weight: 300;
+            margin: -5px 0 0 2px;
+            color: var(--text-blue);
+        }
+
+        .conference-title {
+            color: white;
+            font-weight: 300;
+            margin: 0 0 5px 2px;
+            font-size: 0.9rem;
+        }
+
+
+        /* --- Main Content Section --- */
+        .main-content {
+            position: relative;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 150%;
+            left: -25%;
+            margin-top: -20px;
+            margin-bottom: -50px;
+        }
+
+        .stripes-container {
+            position: absolute;
+            width: 100%;
+            top: 2.5cm;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transform: rotate(-15deg);
+        }
+
+        .stripe {
+            height: 0.3cm;
+            width: 100%;
+        }
+
+        .stripe-1 {
+            background-color: var(--stripe-blue);
+        }
+
+        .stripe-2 {
+            background-color: var(--stripe-orange);
+        }
+
+        .stripe-3 {
+            background-color: var(--stripe-pink);
+        }
+
+        .stripe-4 {
+            background-color: var(--stripe-purple);
+        }
+
+        .speaker-text {
+            color: var(--logo-yellow);
+            font-size: 4rem;
+            font-weight: 800;
+            position: relative;
+            z-index: 2;
+            top: 1.0cm;
+            transform: rotate(-15deg);
+            /* This creates the 3D text effect */
+            text-shadow:
+                1px 1px 0px var(--stripe-pink),
+                2px 2px 0px var(--stripe-pink),
+                3px 3px 0px var(--stripe-pink),
+                4px 4px 0px var(--stripe-pink),
+                5px 5px 0px var(--stripe-pink),
+                6px 6px 0px var(--stripe-pink),
+                7px 7px 0px var(--stripe-purple),
+                8px 8px 0px var(--stripe-purple),
+                9px 9px 0px var(--stripe-purple);
+        }
+
+        /* --- Footer / Info Section --- */
+        .info-section {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            width: 100%;
+            z-index: 3;
+        }
+
+        .speaker-details {
+            width: 85%;
+            height: 150px;
+            background-color: white;
+            /* border-radius: 8px; */
+            border-bottom: 5px solid var(--stripe-purple);
+            /* New styles for centering content */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .speaker-name {
+            font-family: 'Tektur', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--background-color);
+            line-height: 1.2;
+        }
+
+        .color-palette {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 5px;
+            /* Aligns with border-bottom */
+        }
+
+        .palette-box {
+            width: 25px;
+            height: 15px;
+        }
+
+        .box-1 {
+            background-color: var(--stripe-purple);
+        }
+
+        .box-2 {
+            background-color: var(--stripe-pink);
+        }
+
+        .box-3 {
+            background-color: var(--stripe-orange);
+        }
+
+        .box-4 {
+            background-color: var(--stripe-blue);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- This is the main container styled to look like an A6 paper -->
+    <div class="a6-paper">
+
+        <!-- Header: Contains logo, titles, and quality badge -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo-area">
+                    <div class="logo">
+                        <img src="https://wts.sh/LogoSolo.svg" alt="WhatTheStack? Logo">
+                    </div>
+                    <div class="title-block">
+                        <h1>WhatTheStack?</h1>
+                        <p class="date">September 20th, 2025</p>
+                        <p class="conference-title">Web Dev Conference Skopje</p>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Main Content: Contains the diagonal stripes and SPEAKER text -->
+        <main class="main-content">
+            <div class="stripes-container">
+                <div class="stripe stripe-1"></div>
+                <div class="stripe stripe-2"></div>
+                <div class="stripe stripe-3"></div>
+                <div class="stripe stripe-4"></div>
+            </div>
+            <div class="speaker-text"><%= type %></div>
+        </main>
+
+        <!-- Info Section: Contains the white box for details and color palette -->
+        <footer class="info-section">
+            <div class="speaker-details">
+                <p class="speaker-name">Ilija Boshkov</p>
+            </div>
+            <div class="color-palette">
+                <div class="palette-box box-1"></div>
+                <div class="palette-box box-2"></div>
+                <div class="palette-box box-3"></div>
+                <div class="palette-box box-4"></div>
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>

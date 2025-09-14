@@ -1,0 +1,12 @@
+
+services:
+  puppeteer:
+    build:
+      context: 02-puppeteer-api/
+    ports:
+      - "3001:3001"
+  templater:
+    build:
+      context: 03-templating-ejs/
+    ports:
+      - "3002:3000"
