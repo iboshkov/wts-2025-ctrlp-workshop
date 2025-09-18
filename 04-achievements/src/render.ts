@@ -26,8 +26,8 @@ async function main() {
     await Promise.all(chunk.map(async ({ code, id }) => {
       console.log(`Generating PDF for achievement ID: ${id}, Code: ${code}`);
 
-      const templateUrl = `http://localhost:3000/template/achievement?code=${code}&id=${id}`;
-      const rendererUrl = `http://localhost:3002/render?url=${encodeURIComponent(templateUrl)}&format=A5`;
+      const templateUrl = `http://templater:3000/template/achievement?code=${code}&id=${id}`;
+      const rendererUrl = `http://localhost:3001/render?url=${encodeURIComponent(templateUrl)}&format=A5`;
 
       const res = await axios.get(rendererUrl, { responseType: 'arraybuffer' });
       fs.writeFileSync(`rendered/achievement-${id}.pdf`, res.data);
